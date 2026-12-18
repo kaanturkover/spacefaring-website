@@ -46,6 +46,7 @@ sup.fn{font-family:var(--mono);font-size:.62em;color:var(--sig);margin-left:2px}
 .nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;letter-spacing:-.01em;font-size:16px;white-space:nowrap}
 .mark svg{flex:none}
+.navlogo{display:block;height:48px;width:auto}
 .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--dim)}
 .nav ul a{text-decoration:none}.nav ul a:hover{color:var(--txt)}
 .nav .btn{height:36px;font-size:14px}
@@ -495,8 +496,7 @@ section[id],#top{scroll-margin-top:72px}
 
 <header class="nav"><div class="w">
   <a class="mark" href="#top" aria-label="Spacefaring Robotics home">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="none" stroke="#F2F5F8" stroke-width="1.5"/><path d="M5 17 L12 6 L19 17" fill="none" stroke="#57E057" stroke-width="2"/><circle cx="12" cy="6" r="1.8" fill="#F2F5F8"/></svg>
-    <span>Spacefaring <em class="rb">Robotics</em></span>
+    <img class="navlogo" src="media/logo_nav.gif" width="195" height="48" alt="Spacefaring Robotics">
   </a>
   <ul><li><a href="#thesis">Thesis</a></li><li><a href="#cerebroom">Cerebroom-P1™</a></li><li><a href="#use-cases">Use Cases</a></li><li><a href="#edge">Technology</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn sig" href="#contact">Talk to us <span class="ar">→</span></a>
@@ -959,8 +959,7 @@ else vs.forEach(function(v){v.play()});})();</script>
 <footer class="foot"><div class="w">
   <div class="fgrid">
     <div class="fbrand">
-      <!-- Logo slot: replace the SVG below with the final logo (e.g. <img src="media/logo.svg" alt="Spacefaring Robotics">) -->
-      <div class="logo-slot"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="none" stroke="#F2F5F8" stroke-width="1.5"/><path d="M5 17 L12 6 L19 17" fill="none" stroke="#57E057" stroke-width="2"/><circle cx="12" cy="6" r="1.8" fill="#F2F5F8"/></svg></div>
+      <div class="logo-slot"><img src="media/logo_square.svg" width="56" height="56" alt="Spacefaring Robotics"></div>
       <div><p class="fname">Spacefaring <em class="rb">Robotics</em></p><p class="fline">Robots trained for the delicate assembly work of satellite and subsystem makers.</p></div>
     </div>
     <div><p class="fh">Product</p><ul><li><a href="#cerebroom">Cerebroom-P1™</a></li><li><a href="#use-cases">Use Cases</a></li><li><a href="#edge">Technology</a></li></ul></div>
