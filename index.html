@@ -53,7 +53,17 @@ sup.fn{font-family:var(--mono);font-size:.62em;color:var(--sig);margin-left:2px}
 .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--dim)}
 .nav ul a{text-decoration:none}.nav ul a:hover{color:var(--txt)}
 .nav .btn{height:36px;font-size:14px}
-@media (max-width:900px){.nav ul{display:none}}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--hair2);background:transparent;border-radius:8px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:var(--txt);border-radius:2px;transition:transform .25s,opacity .2s}
+.nav.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav.open .burger i:nth-child(2){opacity:0}.nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{display:none}
+@media (max-width:900px){.nav ul{display:none}.nav .w>.btn{display:none}.burger{display:flex}
+.navlogo{height:42px}
+.mmenu{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease;border-top:1px solid transparent}
+.nav.open .mmenu{max-height:480px;border-top-color:var(--hair)}
+.mmenu ul{display:flex!important;flex-direction:column;gap:0;list-style:none;margin:0;padding:6px var(--g) 18px;font-size:16px}
+.mmenu li a{display:block;padding:13px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--txt)}
+.mmenu li a.btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;width:100%;height:46px;padding:0;border:0;color:#040A17}}
 
 /* status bar */
 .status{border-bottom:1px solid var(--hair);background:var(--ink2)}
@@ -503,7 +513,10 @@ section[id],#top{scroll-margin-top:72px}
   </a>
   <ul><li><a href="#thesis">Thesis</a></li><li><a href="#cerebroom">Cerebroom-P1™</a></li><li><a href="#use-cases">Use Cases</a></li><li><a href="#edge">Technology</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn sig" href="#contact">Talk to us <span class="ar">→</span></a>
-</div></header>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i><i></i></button>
+</div>
+<nav class="mmenu" id="mmenu" aria-label="Mobile"><ul><li><a href="#thesis">Thesis</a></li><li><a href="#cerebroom">Cerebroom-P1™</a></li><li><a href="#use-cases">Use Cases</a></li><li><a href="#edge">Technology</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#faq">FAQ</a></li><li><a class="btn sig" href="#contact">Talk to us <span class="ar">→</span></a></li></ul></nav>
+</header>
 <main id="top">
 <section class="hero"><div class="stars" aria-hidden="true"></div><div class="w">
   <div class="hero-top">
@@ -1012,5 +1025,11 @@ else vs.forEach(function(v){v.play()});})();</script>
 })();
 </script>
 
+<script>(function(){var n=document.querySelector('.nav'),b=n&&n.querySelector('.burger');if(!b)return;
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+n.querySelectorAll('.mmenu a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+matchMedia('(min-width:901px)').addEventListener('change',function(e){if(e.matches)set(false)});})();</script>
 </body>
 </html>
