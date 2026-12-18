@@ -230,7 +230,7 @@ svg text{font-family:var(--sans)}
 .refs a{color:#A7B4C2}
 
 /* motion */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @keyframes blink{50%{opacity:.25}}
 .status .live::before{animation:blink 1.6s infinite}
@@ -972,10 +972,23 @@ else vs.forEach(function(v){v.play()});})();</script>
 
 <script>
 (function(){
+  // finer reveal: stagger grid children, and reveal loose text blocks one by one
+  var grids='.steps,.metrics:not(.car .metrics),.igrid,.road,.dgrid,.bento,.gap-l,.cols2,.whytop>div:first-child,.tstats,.fgrid';
+  document.querySelectorAll(grids).forEach(function(g){
+    if(g.closest('.car'))return;
+    var kids=[].filter.call(g.children,function(c){return c.nodeType===1&&c.tagName!=='SCRIPT'});
+    if(kids.length<2)return;
+    g.classList.remove('rv');g.classList.add('in');
+    kids.forEach(function(c,i){c.classList.add('rv');c.style.transitionDelay=(Math.min(i,6)*90)+'ms';});
+  });
+  document.querySelectorAll('main h2, main p.body, main .head p, main details, main .tag, main .note').forEach(function(e){
+    if(e.closest('.rv:not(.in)')||e.closest('.car')||e.classList.contains('rv'))return;
+    e.classList.add('rv');
+  });
   var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px',threshold:.05});
-    els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000);}
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight*0.92)e.classList.add('in');else io.observe(e)});}
   var f=document.getElementById('contact-form'),done=document.getElementById('fdone'),out=document.getElementById('fout'),err=document.getElementById('ferr');
   f.addEventListener('submit',function(e){
     e.preventDefault();
