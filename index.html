@@ -813,14 +813,10 @@ section[id],#top{scroll-margin-top:72px}
         <label for="f-co">Company</label><input id="f-co" name="company" type="text" autocomplete="organization" placeholder="SpaceX">
         <label for="f-email">Business email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="elon@spcx.com" required>
         <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Cool stuff" required></textarea>
-        <button type="submit" class="btn sig">Send message <span class="ar">→</span></button>
+        <button type="submit" class="btn sig">Open in email app <span class="ar">→</span></button>
+        <p class="fnote" style="color:var(--dim);font-size:.85em;margin-top:10px">Opens your email app with your message ready, addressed to contact@mgma.space.</p>
         <p class="ferr" id="ferr" hidden>Please add your name, business email and a message.</p>
       </form>
-      <div class="fdone" id="fdone" hidden>
-        <p><b>Your message is ready.</b> Copy it, or open it in your email app.</p>
-        <pre id="fout"></pre>
-        <div class="mailrow"><button class="btn sig" type="button" id="copyMsg">Copy message</button><a class="btn" id="mailLink" href="mailto:contact@mgma.space">Open in email app</a></div>
-      </div>
     </div>
   </div>
   <details class="refs"><summary><span class="sh">Show references and notes</span><span class="hd">Hide references and notes</span></summary><div class="refs-b">
@@ -1007,7 +1003,7 @@ else vs.forEach(function(v){v.play()});})();</script>
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     els.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight*0.92)e.classList.add('in');else io.observe(e)});}
-  var f=document.getElementById('contact-form'),done=document.getElementById('fdone'),out=document.getElementById('fout'),err=document.getElementById('ferr');
+  var f=document.getElementById('contact-form'),err=document.getElementById('ferr');
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var v=function(n){return (f.elements[n].value||'').trim()};
@@ -1015,14 +1011,7 @@ else vs.forEach(function(v){v.play()});})();</script>
     err.hidden=!!ok; if(!ok) return;
     var subj='Hello from '+v('name')+(v('company')?' ('+v('company')+')':'');
     var body=v('message')+'\n\n'+v('name')+(v('position')?', '+v('position'):'')+(v('company')?', '+v('company'):'')+'\n'+v('email');
-    out.textContent='To: contact@mgma.space\nSubject: '+subj+'\n\n'+body;
-    document.getElementById('mailLink').href='mailto:contact@mgma.space?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-    done.hidden=false; done.scrollIntoView({block:'nearest',behavior:'smooth'});
-  });
-  var cm=document.getElementById('copyMsg');
-  cm.addEventListener('click',function(){
-    function sel(){var r=document.createRange();r.selectNodeContents(out);var w=getSelection();w.removeAllRanges();w.addRange(r);cm.textContent='Selected';}
-    try{navigator.clipboard.writeText(out.textContent).then(function(){cm.textContent='Copied';setTimeout(function(){cm.textContent='Copy message'},1800)},sel);}catch(e){sel();}
+    location.href='mailto:contact@mgma.space?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   });
 })();
 </script>
